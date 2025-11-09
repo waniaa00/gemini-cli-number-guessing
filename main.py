@@ -1,0 +1,31 @@
+
+import random
+
+def computer_guess():
+    """
+    This function implements the computer's side of the number guessing game.
+    The computer tries to guess a number the user is thinking of between 1 and 100.
+    """
+    low = 1
+    high = 100
+    feedback = ''
+    
+    print("Think of a number between 1 and 100.")
+    
+    while feedback != 'c':
+        if low != high:
+            guess = random.randint(low, high)
+        else:
+            guess = low
+        
+        feedback = input(f"Is {guess} too high (h), too low (l), or correct (c)? ").lower()
+        
+        if feedback == 'h':
+            high = guess - 1
+        elif feedback == 'l':
+            low = guess + 1
+            
+    print(f"The computer guessed your number, {guess}, correctly!")
+
+if __name__ == '__main__':
+    computer_guess()
